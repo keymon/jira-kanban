@@ -319,8 +319,10 @@ type filteredBoard struct {
 // is set.  The returned filteredBoard carries a mapping from each visible
 // column index back to the original data column index.
 func (s *boardState) filteredData() filteredBoard {
-	result := filteredBoard{origIdx: make([]int, 0, len(s.data.Columns))}
-	result.Board = jira.Board{Name: s.data.Name}
+	result := filteredBoard{
+		origIdx: make([]int, 0, len(s.data.Columns)),
+		Name:    s.data.Name,
+	}
 	for ci, col := range s.data.Columns {
 		if s.hideEmpty && len(col.Issues) == 0 {
 			continue
@@ -547,7 +549,8 @@ func buildHelpText(s *boardState) string {
 	if !s.sprintUnsupported {
 		parts = append(parts, "s sprint filter")
 	}
-	parts = append(parts,
+	parts = append(
+		parts,
 		"h hide-empty",
 		"a assign",
 		"c create",

@@ -193,19 +193,17 @@ func openEditIssue(ctx *appContext, card jira.Card) {
 	}
 
 	e := &editIssueState{
-		key: card.Key,
-		formState: formState{
-			summary:       card.Summary,
-			sumCur:        len([]rune(card.Summary)),
-			desc:          card.Description,
-			descCur:       len([]rune(card.Description)),
-			labels:        card.Labels,
-			parentKey:     card.ParentKey,
-			parentSummary: card.ParentSummary,
-			parentEpic:    card.ParentIsEpic,
-			epicFreq:      epicFreq,
-			field:         ifSummary,
-		},
+		key:           card.Key,
+		summary:       card.Summary,
+		sumCur:        len([]rune(card.Summary)),
+		desc:          card.Description,
+		descCur:       len([]rune(card.Description)),
+		labels:        card.Labels,
+		parentKey:     card.ParentKey,
+		parentSummary: card.ParentSummary,
+		parentEpic:    card.ParentIsEpic,
+		epicFreq:      epicFreq,
+		field:         ifSummary,
 	}
 	e.origSum = e.summary
 	e.origDesc = e.desc

@@ -429,7 +429,8 @@ func (c *Client) fetchStubs(boardID int, statusIDs []string, onProgress func(Syn
 	for startAt := 0; ; startAt += 50 {
 		u := fmt.Sprintf(
 			"%s/rest/agile/1.0/board/%d/issue?startAt=%d&maxResults=50&fields=status&jql=%s",
-			c.BaseURL, boardID, startAt, url.QueryEscape(jql))
+			c.BaseURL, boardID, startAt, url.QueryEscape(jql),
+		)
 		var resp boardIssuesResponse
 		if err := c.getJSON(u, &resp); err != nil {
 			return nil, fmt.Errorf("board stubs (offset %d): %w", startAt, err)
@@ -958,8 +959,8 @@ func parseSubtasks(iss issue) []Subtask {
 
 // issueNum extracts the numeric suffix from a key like "PROJ-1234".
 func issueNum(key string) int {
-	if i := strings.LastIndex(key, "-"); i >= 0 {
-		n, _ := strconv.Atoi(key[i+1:])
+	if _, num, ok := strings.CutLast(key, "-"); ok {
+		n, _ := strconv.Atoi(num)
 		return n
 	}
 	return 0

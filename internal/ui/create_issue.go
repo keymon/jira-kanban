@@ -117,7 +117,7 @@ func descLines(desc string, wrapW int) []string {
 		wrapW = defaultDescWrapW
 	}
 	var lines []string
-	for _, para := range strings.Split(desc, "\n") {
+	for para := range strings.SplitSeq(desc, "\n") {
 		if para == "" {
 			lines = append(lines, "")
 			continue
@@ -785,6 +785,8 @@ func openCloneIssue(ctx *appContext, key string) {
 				slog.Error("clone issue failed", "error", err)
 				return
 			}
+			c.summary = full.Summary
+			c.sumCur = len([]rune(c.summary))
 			c.desc = full.Description
 			c.descCur = len([]rune(c.desc))
 			c.labels = full.Labels
